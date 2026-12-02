@@ -8,7 +8,11 @@ The original work in this pack is dedicated to the public domain. You can use, m
 
 Sandstorm SDK assets and trademarks follow their own terms. Downloads from Preview 3 and earlier include a separately credited airframe under CC BY 4.0.
 
-## Install
+## Standalone mod editor source
+
+The standalone mod includes a mutator and server-configurable placement. Extract the `LittleBird/` folder into `SandstormEditor/Insurgency/Mods/` with the editor closed. Its packages mount at `/LittleBird/`. The archive includes the map author and server placement guides. [Download the standalone editor source](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-02)
+
+## Install the editable preview pack
 
 1. With the editor closed, merge the ZIP's `Content/` into `SandstormEditor/Insurgency/Content`, preserving paths.
 2. Place `/Game/Assets/MyBlueprints/LittleBirdPilotable/BP_LittleBirdPilotable` in your scenario level.
