@@ -17,4 +17,4 @@ python3 scripts/build_pack.py little-bird-standalone
 python3 -m zipfile -t dist/little-bird-standalone.zip
 ```
 
-Keep generated ZIPs in ignored `dist/`. Preserve existing links in `previews/`. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for pull requests and release steps. Report the checks you ran.
+Keep generated ZIPs in ignored `dist/`. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for pull requests and release steps. Report the checks you ran.
