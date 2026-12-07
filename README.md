@@ -8,8 +8,7 @@ The original Little Bird work is free to use, modify, share, or sell. You don't 
 
 ## Repository folders
 
-- [`previews/`](previews/) contains the original preview ZIP. Versioned previews are available from [GitHub Releases](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases).
 - [`scripts/`](scripts/) contains tools that build ZIPs from the editable packs.
 - [`packs/`](packs/) contains the editable Unreal assets and installation instructions for each pack.
 
-[Contributing and packaging](CONTRIBUTING.md)
+[Contributing and packaging](CONTRIBUTING.md) · [Historical downloads](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases)
