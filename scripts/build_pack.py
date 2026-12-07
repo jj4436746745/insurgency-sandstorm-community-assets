@@ -13,8 +13,16 @@ PACKAGE_MAGIC = {b"\xc1\x83\x2a\x9e", b"\x9e\x2a\x83\xc1"}
 
 def build_pack(pack: Path, output: Path) -> None:
     readme = pack / "README.md"
-    license_file = pack / "LICENSE"
     content = pack / "Content"
+    additional_files = [pack / "LICENSE"]
+    if not content.is_dir():
+        descriptors = [path for path in pack.glob("*/*.uplugin") if path.is_file()]
+        if len(descriptors) != 1:
+            raise ValueError(f"{pack}: expected Content/ or one Unreal plugin")
+        descriptor = descriptors[0]
+        content = descriptor.parent / "Content"
+        additional_files.extend((pack / "SERVER-PLACEMENT.md", pack / "pads.csv", descriptor))
+
     # Include Unreal sidecar files and sort entries for repeatable builds.
     assets = sorted(
         path for path in content.rglob("*")
@@ -22,10 +30,8 @@ def build_pack(pack: Path, output: Path) -> None:
     )
     packages = [path for path in assets if path.suffix.lower() in {".uasset", ".umap"}]
     if not readme.is_file() or not packages:
-        raise ValueError(f"{pack}: expected README.md and Unreal packages under Content/")
-    included = [readme, *assets]
-    if license_file.is_file():
-        included.insert(1, license_file)
+        raise ValueError(f"{pack}: expected README.md and Unreal packages under {content.relative_to(pack)}/")
+    included = [readme, *(path for path in additional_files if path.is_file()), *assets]
     # Keep packaged files inside the pack.
     for path in included:
         if path.is_symlink() or not path.resolve().is_relative_to(pack.resolve()):
