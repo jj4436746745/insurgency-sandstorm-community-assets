@@ -10,7 +10,7 @@ Sandstorm SDK assets and trademarks follow their own terms. Downloads from Previ
 
 ## Standalone mod editor source
 
-The standalone mod includes a mutator and server-configurable placement. Extract the `LittleBird/` folder into `SandstormEditor/Insurgency/Mods/` with the editor closed. Its packages mount at `/LittleBird/`. The December 4 update reshapes the MH-6M engine bay and adds lower chin windows, exhaust effects, and new lighting. It also ships four server presets and updates automatic placement. The archive includes the map author and server placement guides. [Download the standalone editor source](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-04)
+The standalone mod includes a mutator and server-configurable placement. Extract the `LittleBird/` folder into `SandstormEditor/Insurgency/Mods/` with the editor closed. Its packages mount at `/LittleBird/`. The December 7 update expands playable airspace with the `LittleBird` mutator and reports flight velocity so Sandstorm can count moving pilots and passengers as active on dedicated servers. The archive includes the map author and server placement guides. [Download the standalone editor source](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-07)
 
 ## Install the editable preview pack
 
