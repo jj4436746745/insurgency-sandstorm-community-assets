@@ -31,6 +31,18 @@ Game.ini `+Pads` lines most likely replace the pad list shipped in the mod rathe
 
 Test on a dedicated server by confirming placement on a listed scenario, switching to an unlisted scenario, and checking that round reset leaves one aircraft per configured pad. Dedicated-server validation is pending.
 
+## Rearming at the spawn pad
+
+Each Little Bird remembers its actual location when it begins play on the server and uses that location as its own rearm pad. This works for direct map placement, a placed spawner, and all mutator placement methods. A directly placed aircraft can rearm with or without the mutator.
+
+Land within 6 m horizontally and 2 m vertically of the remembered location and come to a stop. After two consecutive one-second checks confirm static ground contact and the guns have stopped firing, the server starts replenishing the gun ammunition. The cockpit ammo bar reflects the refill, and the total is capped at the aircraft's `GunAmmoMax`.
+
+The spawner projects a yellow **REARM** ring where it finds suitable static ground within 2 m vertically of the pad. It places one marker per resolved pad and keeps it visible when the helicopter leaves or respawns. In a group of pads, use the ring at the spot where your aircraft originally spawned.
+
+The same pad replenishes one rocket per second, up to 14. The cockpit **RKT** count updates alongside the gun bar. Rocket refill can continue with the guns full or with gun replenishment disabled.
+
+In `BP_LittleBirdPilotable`, set the integer `RefilAmmoPerSecond` in Class Defaults for all newly spawned Little Birds. The current editor default is 200 rounds per second and 0 disables gun refill. Map authors can also override the rate in the Details panel for a placed aircraft. Cook LittleBird after saving a different class default.
+
 ## Automatic placement settings (Game.ini)
 
 The standalone editor source includes these settings. Cook the plugin in the Sandstorm Mod Editor to use it on a server.
@@ -50,7 +62,9 @@ SearchRadius=6000
 | `TeamId` | -1 | Team whose first living player is the search centre. `-1` accepts any team. Boarding stays open to every team. |
 | `SearchRadius` | 6000 | Search radius in centimetres around that player, clamped to 1000–20000. |
 
-Each automatic spot keeps 16 m from other found spots and from every Little Bird already present. At the default radius, the search tests 48 candidates on rings 15, 30, 45 and 60 m from the player. It looks for flat ground within 10 m above or below the player, with open sky and a clear 13 × 13 m area. The search can select spots outside the playable boundary. If all candidates fail, that spawner gives up. Dedicated-server validation is pending.
+Each automatic spot keeps 16 m from other found spots and from every Little Bird already present. The spawner checks up to 530 points, nearest first, on a staggered grid with roughly 5 m spacing between 15 and 60 m at the default radius. The grid scales with `SearchRadius`. It looks for flat ground within 10 m above or below the player, with open sky and a clear 13 × 13 m area. The search can select spots outside the playable boundary. If all candidates fail, that spawner stays idle for the match. Dedicated-server validation is pending.
+
+Automatic spawners take turns. The active spawner checks one candidate and schedules its next check 30 ms later. A full scan can take about 18 seconds at 30 server ticks per second. It ends as soon as the spawner finds a suitable site. Other automatic spawners wait while the current one searches. Between active rounds, the current scan pauses and retains its progress.
 
 ## Playable airspace
 

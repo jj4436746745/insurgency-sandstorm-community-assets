@@ -2,6 +2,8 @@
 
 Editable packs for the Sandstorm Mod Editor (UE 4.27.2).
 
+[Download the Little Bird editor ZIP and checksum](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-13)
+
 [Editable Little Bird plugin and installation guide](packs/little-bird-standalone/) · [CC0 license](packs/little-bird-standalone/LICENSE)
 
 The original Little Bird work is free to use, modify, share, or sell. You don't need permission, and you can keep your changes private. Credit and contributions are optional.
