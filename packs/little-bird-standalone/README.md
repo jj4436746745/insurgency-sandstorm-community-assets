@@ -2,7 +2,7 @@
 
 Editable standalone plugin for Sandstorm Mod Editor (UE 4.27.2).
 
-Download the [December 13 editor ZIP](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-13) and extract it, or clone the repository and run `git lfs pull`.
+Download the [December 18 editor ZIP](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-18) and extract it, or clone the repository and run `git lfs pull`.
 
 ## Place a Little Bird in the Sandstorm SDK
 
@@ -12,9 +12,17 @@ Download the [December 13 editor ZIP](https://github.com/jj4436746745/insurgency
 
 A directly placed Little Bird remembers its placed location at the start of play and uses it as its rearm pad. The aircraft handles rearming on the server, so direct placement works with or without the mutator. Use the updated aircraft Blueprint in the map cook. Set `RefilAmmoPerSecond` on the placed instance to override the class default. [Rearm behavior and settings](SERVER-PLACEMENT.md#rearming-at-the-spawn-pad)
 
+## Flight controls and cockpit displays
+
+At a hover, use **A/D** to turn in place and **Q/E** to move sideways. As forward speed increases, both pairs of keys help bank the aircraft into turns. Release **W** to coast or press **S** to brake. Holding **S** after slowing down puts the aircraft into reverse. Passengers reduce acceleration and climb rate.
+
+The guns and rockets share one red dot. The aircraft’s `AimAngle` defaults to 10° down. The left display shows attitude and the right display shows a simulated 3× white-hot view for the pilot.
+
+If your map uses custom depth effects, check how they interact with `BP_LittleBirdThermalMarker`. While the pilot’s display camera is active, the component enables custom depth on character meshes and sets their stencil value to `77`. The thermal material uses scene depth to hide characters behind cover.
+
 ## Give the server mutator exact pads
 
-Place a `TargetPoint` at each pad with the actor tag `LittleBird.Spawn`. The server can use the tagged points with the cooked LittleBird mod and its mutator. This method requires only a stock TargetPoint in the map. Server admins can also set exact coordinates for cooked maps using [the Game.ini placement guide](SERVER-PLACEMENT.md). The plugin includes [16 preset pads](pads.csv). When no preset or configured pad matches, the mutator looks for tagged pads, then tries automatic placement if there are no pre-placed Little Birds.
+Place a `TargetPoint` at each pad with the actor tag `LittleBird.Spawn`. The server can use the tagged points with the cooked LittleBird mod and its mutator. This method requires only a stock TargetPoint in the map. Server admins can also set exact coordinates for cooked maps using [the Game.ini placement guide](SERVER-PLACEMENT.md). The plugin includes [19 preset pads](pads.csv). When no preset or configured pad matches, the mutator looks for tagged pads, then tries automatic placement if there are no pre-placed Little Birds.
 
 The mutator launch name is expected to be `LittleBird`. Confirm discovery and spawning in the game before distributing the cooked mod. [Sandstorm Server Admin Guide](https://mod.io/g/insurgencysandstorm/r/server-admin-guide)
 
