@@ -2,7 +2,7 @@
 
 Editable standalone plugin for Sandstorm Mod Editor (UE 4.27.2).
 
-Download the [December 18 editor ZIP](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-18) and extract it, or clone the repository and run `git lfs pull`.
+Download the [December 21 editor ZIP](https://github.com/jj4436746745/insurgency-sandstorm-community-assets/releases/tag/little-bird-standalone-editor-2026-12-21) and extract it, or clone the repository and run `git lfs pull`.
 
 ## Place a Little Bird in the Sandstorm SDK
 
@@ -14,9 +14,9 @@ A directly placed Little Bird remembers its placed location at the start of play
 
 ## Flight controls and cockpit displays
 
-At a hover, use **A/D** to turn in place and **Q/E** to move sideways. As forward speed increases, both pairs of keys help bank the aircraft into turns. Release **W** to coast or press **S** to brake. Holding **S** after slowing down puts the aircraft into reverse. Passengers reduce acceleration and climb rate.
+At a hover, use **A/D** to turn in place and **Q/E** to move sideways. As forward speed increases, both pairs of keys help bank the aircraft into turns. Release **W** to coast or press **S** to brake. Holding **S** after slowing down puts the aircraft into reverse. Passengers reduce acceleration and climb rate. During forward flight, A/D progressively commands 30° at 54 km/h, 40° at 126 km/h, 45° at 150 km/h and 50° at 180 km/h. The flight model accounts for the higher lateral acceleration and additional altitude loss during steep turns, with greater sink when carrying passengers.
 
-The guns and rockets share one red dot. The aircraft’s `AimAngle` defaults to 10° down. The left display shows attitude and the right display shows a simulated 3× white-hot view for the pilot.
+The guns and rockets share the same aim point. The pilot sees two illuminated reflex rings on the cockpit sight, and chase view uses a single ring. The cockpit panel and sight share the local pilot’s mount for stable alignment during banks. The aircraft’s `AimAngle` defaults to 10° down. The left display shows attitude and the right display shows a simulated 3× white-hot view for the pilot.
 
 If your map uses custom depth effects, check how they interact with `BP_LittleBirdThermalMarker`. While the pilot’s display camera is active, the component enables custom depth on character meshes and sets their stencil value to `77`. The thermal material uses scene depth to hide characters behind cover.
 
